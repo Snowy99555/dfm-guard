@@ -48,6 +48,9 @@ python -m dfm_guard check ./DemoBoard.eprj3 --format md --unit mm --output repor
 | DFM-PAD-001 | 焊盘环宽不足 | 6 |
 | DFM-PAD-002 | 焊盘钻孔数据异常 | — |
 | DFM-TRACK-001 | 信号线线宽不足 | 6 |
+| DFM-OUTLINE-001 | 板框缺失 | — |
+| DFM-OUTLINE-002 | 板框未闭合（端点配对） | — |
+| DFM-OUTLINE-003 | 板框尺寸异常 | 100 / 40000 |
 
 阈值全部可在 `rules.json` 中修改：
 
@@ -58,7 +61,9 @@ python -m dfm_guard check ./DemoBoard.eprj3 --format md --unit mm --output repor
   "min_pad_annular_ring": 6.0,
   "min_hole_to_hole": 8.0,
   "max_via_diameter": 40.0,
-  "min_track_width": 6.0
+  "min_track_width": 6.0,
+  "min_outline_size": 100.0,
+  "max_outline_size": 40000.0
 }
 ```
 
@@ -114,7 +119,8 @@ python -m pytest tests/ -q
 
 - 仅支持官方**文件夹化工程格式 `.eprj3`**；旧版单文件 `.eprj`/`.eprj2`（SQLite）不支持。
 - `.epcb2` 中 `hole` / `defaultPad` 为"参考孔/参考焊盘"占位符时无法取得数值，相关规则会跳过并在报告中提示人工核对，避免误报。
-- 当前为 MVP，覆盖过孔与焊盘；导线、铺铜、板框规则列为后续迭代。
+- 当前覆盖过孔、焊盘、导线、板框四类规则；铺铜与丝印规则列为后续迭代。
+- 板框层通过 LAYER 记录的 `layerType`/`layerName` 关键字（OUTLINE / BOARD / 板框 / 边框 / 外形）识别，兼容各版本差异；板框段不参与导线线宽检查。
 
 ---
 

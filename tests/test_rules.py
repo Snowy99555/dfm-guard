@@ -40,6 +40,24 @@ def test_track_width_rule(tmp_path):
     assert "track_power" not in {i.object_id for i in report.issues}
 
 
+def test_outline_rules(tmp_path):
+    """板框规则：演示工程板框未闭合应被检出，尺寸正常不误报。"""
+    report = _report(tmp_path)
+    errs = {i.rule_id for i in report.issues if i.severity == "ERROR"}
+    assert "DFM-OUTLINE-002" in errs  # 开口矩形 -> 未闭合
+    assert "DFM-OUTLINE-001" not in errs  # 板框存在，不应报缺失
+    assert "DFM-OUTLINE-003" not in {i.rule_id for i in report.issues}  # 尺寸正常
+
+
+def test_outline_missing(tmp_path):
+    """无板框图元时报告板框缺失。"""
+    from dfm_guard.models import Board
+    from dfm_guard.engine import check_board
+    board = Board(name="empty")
+    report = check_board(board, RuleConfig())
+    assert any(i.rule_id == "DFM-OUTLINE-001" for i in report.issues)
+
+
 def test_config_threshold_changes_result(tmp_path):
     """阈值调低后，环宽不足的过孔不再报错。"""
     root = build_demo_project(tmp_path)

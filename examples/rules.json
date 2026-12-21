@@ -4,5 +4,7 @@
   "min_pad_annular_ring": 6.0,
   "min_hole_to_hole": 8.0,
   "max_via_diameter": 40.0,
-  "min_track_width": 6.0
+  "min_track_width": 6.0,
+  "min_outline_size": 100.0,
+  "max_outline_size": 40000.0
 }

@@ -72,6 +72,23 @@ class Track:
 
 
 @dataclass
+class BoardOutline:
+    """板框图元：画在板框层上的 LINE / ARC / POLY。
+
+    坐标与工程文件一致（通常为 mil）。LINE/ARC 用 start/end 两点，
+    POLY 用 path 首末点，均用于闭合性判断。
+    """
+
+    id: str
+    kind: str  # LINE / ARC / POLY
+    layer_id: int
+    start: tuple[float, float]
+    end: tuple[float, float]
+    width: float = 0.0
+    raw: Dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass
 class Layer:
     """层记录 (type=LAYER)。"""
 
@@ -101,6 +118,8 @@ class Board:
     vias: List[Via] = field(default_factory=list)
     pads: List[Pad] = field(default_factory=list)
     tracks: List[Track] = field(default_factory=list)
+    outlines: List[BoardOutline] = field(default_factory=list)
+    outline_layer_ids: set[int] = field(default_factory=set)
     layers: List[Layer] = field(default_factory=list)
     rules: List[DesignRule] = field(default_factory=list)
     raw_counts: Dict[str, int] = field(default_factory=dict)

@@ -9,4 +9,7 @@
 {"type": "PAD", "id": "pad_1", "ticket": 9}||{"netName": "GND", "layerId": 0, "num": "1", "centerX": 200, "centerY": 200, "hole": ["ROUND", 0, 0], "defaultPad": ["ROUND", 0], "plated": 1}|
 {"type": "LINE", "id": "track_thin", "ticket": 10}||{"netName": "SIG", "layerId": 0, "startX": 100, "startY": 200, "endX": 300, "endY": 200, "width": 4}|
 {"type": "LINE", "id": "track_power", "ticket": 11}||{"netName": "GND", "layerId": 0, "startX": 100, "startY": 300, "endX": 500, "endY": 300, "width": 20}|
-{"type": "RULE_TEMPLATE", "ticket": 12}||{"name": "JLCPCB Capability"}|
+{"type": "LINE", "id": "outline_top", "ticket": 12}||{"netName": "", "layerId": 11, "startX": 0, "startY": 0, "endX": 1000, "endY": 0, "width": 6}|
+{"type": "LINE", "id": "outline_right", "ticket": 13}||{"netName": "", "layerId": 11, "startX": 1000, "startY": 0, "endX": 1000, "endY": 500, "width": 6}|
+{"type": "LINE", "id": "outline_bottom", "ticket": 14}||{"netName": "", "layerId": 11, "startX": 1000, "startY": 500, "endX": 0, "endY": 500, "width": 6}|
+{"type": "RULE_TEMPLATE", "ticket": 15}||{"name": "JLCPCB Capability"}|

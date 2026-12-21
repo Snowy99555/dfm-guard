@@ -24,6 +24,8 @@ class RuleConfig:
     min_hole_to_hole: float = 8.0          # 最小孔间距（同网络可放宽）
     max_via_diameter: float = 40.0         # 过孔最大直径（提示）
     min_track_width: float = 6.0           # 信号线最小线宽（约 0.15mm）
+    min_outline_size: float = 100.0        # 板框最小尺寸（约 2.54mm，过小视为异常）
+    max_outline_size: float = 40000.0      # 板框最大尺寸（约 1016mm，过大视为异常）
 
     @classmethod
     def load(cls, path: Path) -> "RuleConfig":

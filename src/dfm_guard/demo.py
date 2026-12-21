@@ -129,6 +129,24 @@ def build_demo_project(target: Path) -> Path:
     )
     ticket += 1
 
+    # 板框：layerId=11（板框层），3 条线构成的开口矩形（缺左边），
+    # 用于验证"板框未闭合"规则命中；尺寸 1000×500 mil 属正常范围。
+    for rid, sx, sy, ex, ey in [
+        ("outline_top", 0, 0, 1000, 0),
+        ("outline_right", 1000, 0, 1000, 500),
+        ("outline_bottom", 1000, 500, 0, 500),
+    ]:
+        lines.append(
+            _rec(
+                "LINE",
+                rid,
+                ticket,
+                {"netName": "", "layerId": 11, "startX": sx, "startY": sy,
+                 "endX": ex, "endY": ey, "width": 6},
+            )
+        )
+        ticket += 1
+
     # 规则模板
     lines.append(
         json.dumps({"type": "RULE_TEMPLATE", "ticket": ticket}, ensure_ascii=False)

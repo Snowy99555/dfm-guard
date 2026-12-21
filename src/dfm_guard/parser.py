@@ -15,7 +15,7 @@ import os
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
-from .models import Board, DesignRule, Hole, Layer, Pad, Track, Via
+from .models import Board, BoardOutline, DesignRule, Hole, Layer, Pad, Track, Via
 
 
 class ParseError(Exception):
@@ -83,6 +83,39 @@ def parse_hole(raw: Any) -> Optional[Hole]:
     return Hole(shape=shape or "UNKNOWN")
 
 
+def _is_outline_layer(layer_type: str, layer_name: str) -> bool:
+    """判断一个层是否为板框层（宽容匹配）。
+
+    嘉立创官方没有为板框层公布独立的 layer.md，不同版本字段取值不一致，
+    因此按 layerType / layerName 中的关键字识别，兼容中英文与常见别名。
+    """
+    text = f"{layer_type} {layer_name}".upper()
+    for kw in ("OUTLINE", "BOARD_OUTLINE", "BOARD", "板框", "边框", "外形"):
+        if kw.upper() in text:
+            return True
+    return False
+
+
+def _poly_endpoints(path: Any) -> tuple[tuple[float, float], tuple[float, float]]:
+    """从 POLY 的 path 数组提取首末坐标点。
+
+    path 形如 [300, 200, "L", 400, 200, ...] 或 [["R", ...]]。
+    取所有出现的数字对，首对为起点、末对为终点；取不到时返回 (0,0)。
+    """
+    nums: List[float] = []
+    if isinstance(path, (list, tuple)):
+        for item in path:
+            if isinstance(item, (list, tuple)):
+                for sub in item:
+                    if isinstance(sub, (int, float)):
+                        nums.append(float(sub))
+            elif isinstance(item, (int, float)):
+                nums.append(float(item))
+    if len(nums) >= 4:
+        return (nums[0], nums[1]), (nums[-2], nums[-1])
+    return (0.0, 0.0), (0.0, 0.0)
+
+
 def parse_pcb(path: Path, name: Optional[str] = None) -> Board:
     """解析一个 .epcb2 文件为 Board 对象。"""
     if not path.exists():
@@ -90,8 +123,18 @@ def parse_pcb(path: Path, name: Optional[str] = None) -> Board:
 
     board = Board(name=name or path.stem)
     counts: Dict[str, int] = {}
+    records = list(iter_records(path))
 
-    for header, payload in iter_records(path):
+    # 第一遍：收集层定义，识别板框层 id
+    for header, payload in records:
+        if str(header.get("type", "")).upper() == "LAYER":
+            ltype = str(payload.get("layerType", ""))
+            lname = str(payload.get("layerName", ""))
+            if _is_outline_layer(ltype, lname):
+                board.outline_layer_ids.add(int(_num(header.get("id"), -1)))
+
+    # 第二遍：解析各记录
+    for header, payload in records:
         typ = str(header.get("type", "")).upper()
         counts[typ] = counts.get(typ, 0) + 1
 
@@ -130,15 +173,36 @@ def parse_pcb(path: Path, name: Optional[str] = None) -> Board:
             )
         elif typ in ("LINE", "ARC", "CARC", "POLY"):
             width = _num(payload.get("width"))
-            if width > 0:  # POLY 折线也可能只是图形，线宽为 0 时跳过
+            layer_id = (
+                int(_num(payload.get("layerId"), -1))
+                if payload.get("layerId") is not None
+                else -1
+            )
+            # 板框层上的图元归入 outlines，不参与导线线宽检查
+            if layer_id in board.outline_layer_ids:
+                if typ == "POLY":
+                    start, end = _poly_endpoints(payload.get("path"))
+                else:
+                    start = (_num(payload.get("startX")), _num(payload.get("startY")))
+                    end = (_num(payload.get("endX")), _num(payload.get("endY")))
+                board.outlines.append(
+                    BoardOutline(
+                        id=str(header.get("id", "")),
+                        kind=typ,
+                        layer_id=layer_id,
+                        start=start,
+                        end=end,
+                        width=width,
+                        raw=payload,
+                    )
+                )
+            elif width > 0:  # POLY 折线也可能只是图形，线宽为 0 时跳过
                 board.tracks.append(
                     Track(
                         id=str(header.get("id", "")),
                         kind=typ,
                         width=width,
-                        layer_id=int(_num(payload.get("layerId"), -1))
-                        if payload.get("layerId") is not None
-                        else None,
+                        layer_id=layer_id,
                         net_name=payload.get("netName"),
                         raw=payload,
                     )
