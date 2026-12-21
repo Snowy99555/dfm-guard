@@ -15,7 +15,7 @@ import os
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
-from .models import Board, BoardOutline, DesignRule, Hole, Layer, Pad, Track, Via
+from .models import Board, BoardOutline, DesignRule, Hole, Layer, Pad, Poured, Pour, Track, Via
 
 
 class ParseError(Exception):
@@ -207,6 +207,33 @@ def parse_pcb(path: Path, name: Optional[str] = None) -> Board:
                         raw=payload,
                     )
                 )
+        elif typ == "POUR":
+            board.pours.append(
+                Pour(
+                    id=str(header.get("id", "")),
+                    layer_id=int(_num(payload.get("layerId"), -1))
+                    if payload.get("layerId") is not None
+                    else -1,
+                    net_name=payload.get("netName"),
+                    name=str(payload.get("name", "")),
+                    width=_num(payload.get("width")),
+                    pour_type=payload.get("pourType") or [],
+                    keep_island=int(_num(payload.get("keepIsland"), 0)),
+                    path=payload.get("path") or [],
+                    raw=payload,
+                )
+            )
+        elif typ == "POURED":
+            board.poured.append(
+                Poured(
+                    id=str(header.get("id", "")),
+                    target_id=str(payload.get("targetId", "")),
+                    stroke_width=_num(payload.get("strokeWidth")),
+                    fill=int(_num(payload.get("fill"), 1)),
+                    path=payload.get("path") or [],
+                    raw=payload,
+                )
+            )
         elif typ == "LAYER":
             board.layers.append(
                 Layer(

@@ -51,7 +51,7 @@ def render_markdown(report: Report, display_unit: str = "mil") -> str:
     lines.append(
         f"- 工程概况：过孔 {st.get('vias', 0)} / 焊盘 {st.get('pads', 0)} / "
         f"导线 {st.get('tracks', 0)} / 板框段 {st.get('outlines', 0)} / "
-        f"层 {st.get('layers', 0)} / 规则 {st.get('rules_in_project', 0)}"
+        f"覆铜 {st.get('pours', 0)} / 层 {st.get('layers', 0)} / 规则 {st.get('rules_in_project', 0)}"
     )
     lines.append(f"- 显示单位：{display_unit}")
     lines.append("")

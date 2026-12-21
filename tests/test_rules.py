@@ -49,6 +49,23 @@ def test_outline_rules(tmp_path):
     assert "DFM-OUTLINE-003" not in {i.rule_id for i in report.issues}  # 尺寸正常
 
 
+def test_pour_rules(tmp_path):
+    """铺铜规则：细铜皮、孤岛、贴板框三类缺陷均被检出。"""
+    report = _report(tmp_path)
+    rule_ids = {i.rule_id for i in report.issues}
+    assert "DFM-POUR-001" in rule_ids  # neck=4 过细
+    assert "DFM-POUR-002" in rule_ids  # keepIsland=1 + 小面积覆铜结果
+    assert "DFM-POUR-003" in rule_ids  # 覆铜距离板框 5 mil
+
+
+def test_geometry_helpers():
+    """几何工具：面积与点到线段距离计算正确。"""
+    from dfm_guard.geometry import point_segment_distance, polygon_area
+    pts = [(0, 0), (10, 0), (10, 10), (0, 10)]
+    assert abs(polygon_area(pts) - 100.0) < 1e-6
+    assert abs(point_segment_distance((5, 3), (0, 0), (10, 0)) - 3.0) < 1e-6
+
+
 def test_outline_missing(tmp_path):
     """无板框图元时报告板框缺失。"""
     from dfm_guard.models import Board

@@ -89,6 +89,52 @@ class BoardOutline:
 
 
 @dataclass
+class Pour:
+    """覆铜边框记录 (type=POUR)。字段参照官方 shape.md。
+
+    pour_type 保留原始数组：
+      ["SOLID", neck]  neck=最小覆铜细度（0 表示关闭生产优化）
+      ["LINE", mode, angle, width, gap]
+    """
+
+    id: str
+    layer_id: int
+    net_name: Optional[str] = None
+    name: str = ""
+    width: float = 0.0  # 覆铜边框线宽
+    pour_type: List[Any] = field(default_factory=list)
+    keep_island: int = 0
+    path: List[Any] = field(default_factory=list)
+    raw: Dict[str, Any] = field(default_factory=dict)
+
+    @property
+    def pour_kind(self) -> str:
+        return str(self.pour_type[0]).upper() if self.pour_type else "SOLID"
+
+    @property
+    def neck_width(self) -> float:
+        """SOLID 模式的最小覆铜细度；无则 0。"""
+        if self.pour_kind == "SOLID" and len(self.pour_type) > 1:
+            try:
+                return float(self.pour_type[1])
+            except (TypeError, ValueError):
+                return 0.0
+        return 0.0
+
+
+@dataclass
+class Poured:
+    """覆铜结果记录 (type=POURED)，target_id 指向 POUR。"""
+
+    id: str
+    target_id: str
+    stroke_width: float = 0.0
+    fill: int = 1
+    path: List[Any] = field(default_factory=list)
+    raw: Dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass
 class Layer:
     """层记录 (type=LAYER)。"""
 
@@ -120,6 +166,8 @@ class Board:
     tracks: List[Track] = field(default_factory=list)
     outlines: List[BoardOutline] = field(default_factory=list)
     outline_layer_ids: set[int] = field(default_factory=set)
+    pours: List[Pour] = field(default_factory=list)
+    poured: List[Poured] = field(default_factory=list)
     layers: List[Layer] = field(default_factory=list)
     rules: List[DesignRule] = field(default_factory=list)
     raw_counts: Dict[str, int] = field(default_factory=dict)

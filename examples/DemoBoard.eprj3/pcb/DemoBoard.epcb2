@@ -12,4 +12,8 @@
 {"type": "LINE", "id": "outline_top", "ticket": 12}||{"netName": "", "layerId": 11, "startX": 0, "startY": 0, "endX": 1000, "endY": 0, "width": 6}|
 {"type": "LINE", "id": "outline_right", "ticket": 13}||{"netName": "", "layerId": 11, "startX": 1000, "startY": 0, "endX": 1000, "endY": 500, "width": 6}|
 {"type": "LINE", "id": "outline_bottom", "ticket": 14}||{"netName": "", "layerId": 11, "startX": 1000, "startY": 500, "endX": 0, "endY": 500, "width": 6}|
-{"type": "RULE_TEMPLATE", "ticket": 15}||{"name": "JLCPCB Capability"}|
+{"type": "POUR", "id": "pour_thin_neck", "ticket": 15}||{"netName": "GND", "layerId": 0, "name": "GND_Thin", "width": 6, "pourType": ["SOLID", 4], "keepIsland": 0, "path": [200, 350, "L", 800, 350, 800, 450, 200, 450]}|
+{"type": "POUR", "id": "pour_island", "ticket": 16}||{"netName": "VCC", "layerId": 0, "name": "VCC_Island", "width": 6, "pourType": ["SOLID", 12], "keepIsland": 1, "path": [300, 50, "L", 700, 50, 700, 150, 300, 150]}|
+{"type": "POURED", "id": "poured_small", "ticket": 17}||{"targetId": "pour_island", "strokeWidth": 0, "fill": 1, "path": [[500, 100, "L", 520, 100, 520, 120, 500, 120]]}|
+{"type": "POUR", "id": "pour_near_outline", "ticket": 18}||{"netName": "GND", "layerId": 2, "name": "GND_Edge", "width": 6, "pourType": ["SOLID", 12], "keepIsland": 0, "path": [995, 5, "L", 999, 5, 999, 9, 995, 9]}|
+{"type": "RULE_TEMPLATE", "ticket": 19}||{"name": "JLCPCB Capability"}|

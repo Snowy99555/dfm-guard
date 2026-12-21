@@ -26,6 +26,9 @@ class RuleConfig:
     min_track_width: float = 6.0           # 信号线最小线宽（约 0.15mm）
     min_outline_size: float = 100.0        # 板框最小尺寸（约 2.54mm，过小视为异常）
     max_outline_size: float = 40000.0      # 板框最大尺寸（约 1016mm，过大视为异常）
+    min_pour_neck: float = 10.0            # 最小覆铜细度 neck（约 0.25mm）
+    min_pour_to_outline: float = 10.0      # 覆铜到板框最小间距（约 0.25mm）
+    min_island_area: float = 10000.0       # 覆铜孤岛判定面积（mil²，约 6.5mm²）
 
     @classmethod
     def load(cls, path: Path) -> "RuleConfig":

@@ -147,6 +147,55 @@ def build_demo_project(target: Path) -> Path:
         )
         ticket += 1
 
+    # 覆铜：3 类缺陷各一个
+    # 1) 细铜皮：SOLID neck=4 mil（< 10）
+    lines.append(
+        _rec(
+            "POUR",
+            "pour_thin_neck",
+            ticket,
+            {"netName": "GND", "layerId": 0, "name": "GND_Thin", "width": 6,
+             "pourType": ["SOLID", 4], "keepIsland": 0,
+             "path": [200, 350, "L", 800, 350, 800, 450, 200, 450]},
+        )
+    )
+    ticket += 1
+    # 2) 孤岛：keepIsland=1
+    lines.append(
+        _rec(
+            "POUR",
+            "pour_island",
+            ticket,
+            {"netName": "VCC", "layerId": 0, "name": "VCC_Island", "width": 6,
+             "pourType": ["SOLID", 12], "keepIsland": 1,
+             "path": [300, 50, "L", 700, 50, 700, 150, 300, 150]},
+        )
+    )
+    ticket += 1
+    # 覆铜结果：面积过小的小铜区（约 400 mil² << 10000）-> 疑似孤岛
+    lines.append(
+        _rec(
+            "POURED",
+            "poured_small",
+            ticket,
+            {"targetId": "pour_island", "strokeWidth": 0, "fill": 1,
+             "path": [[500, 100, "L", 520, 100, 520, 120, 500, 120]]},
+        )
+    )
+    ticket += 1
+    # 3) 覆铜贴板框：顶点 (995, 5) 距板框顶边/右边约 5 mil（< 10）
+    lines.append(
+        _rec(
+            "POUR",
+            "pour_near_outline",
+            ticket,
+            {"netName": "GND", "layerId": 2, "name": "GND_Edge", "width": 6,
+             "pourType": ["SOLID", 12], "keepIsland": 0,
+             "path": [995, 5, "L", 999, 5, 999, 9, 995, 9]},
+        )
+    )
+    ticket += 1
+
     # 规则模板
     lines.append(
         json.dumps({"type": "RULE_TEMPLATE", "ticket": ticket}, ensure_ascii=False)
