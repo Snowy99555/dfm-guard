@@ -1,0 +1,54 @@
+"""规则基类与默认阈值配置。
+
+单位约定：阈值以 mil 存储（嘉立创EDA内部单位常见为 mil）。
+当用户以 mm 查看时，report 层负责换算显示。
+"""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass, asdict
+from pathlib import Path
+from typing import List
+
+from ..models import Board, Issue
+
+
+@dataclass
+class RuleConfig:
+    """板厂能力阈值。数值单位 = mil。"""
+
+    min_via_annular_ring: float = 6.0      # 最小过孔环宽
+    min_via_hole: float = 8.0              # 最小钻孔直径
+    min_pad_annular_ring: float = 6.0      # 最小焊盘环宽
+    min_hole_to_hole: float = 8.0          # 最小孔间距（同网络可放宽）
+    max_via_diameter: float = 40.0         # 过孔最大直径（提示）
+
+    @classmethod
+    def load(cls, path: Path) -> "RuleConfig":
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return cls(**{k: data[k] for k in cls.__dataclass_fields__ if k in data})
+
+    def save(self, path: Path) -> None:
+        path.write_text(json.dumps(asdict(self), indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+class Rule:
+    """规则接口。子类实现 id / check。"""
+
+    id: str = "BASE"
+    title: str = ""
+
+    def check(self, board: Board, cfg: RuleConfig) -> List[Issue]:
+        raise NotImplementedError
+
+
+# mil <-> mm
+MIL_TO_MM = 0.0254
+
+
+def to_display(value: float, unit: str) -> float:
+    """把 mil 数值换算为显示单位。"""
+    if unit == "mm":
+        return round(value * MIL_TO_MM, 4)
+    return round(value, 4)

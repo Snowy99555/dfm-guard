@@ -1,0 +1,122 @@
+"""生成一个符合官方 .eprj3 格式的演示工程，含故意植入的 DFM 缺陷。
+
+用途：
+1. 让零基础用户在没有真实工程时也能跑通全流程；
+2. 作为测试夹具的来源；
+3. 作为演示视频的素材。
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from .models import Hole, Via
+
+TAG = "#嘉立创EDA AI生态热身赛"
+
+
+def _rec(typ: str, rid: str, ticket: int, payload: dict) -> str:
+    head = json.dumps({"type": typ, "id": rid, "ticket": ticket}, ensure_ascii=False)
+    body = json.dumps(payload, ensure_ascii=False)
+    return f"{head}||{body}|"
+
+
+def build_demo_project(target: Path) -> Path:
+    """在 target 下创建 DemoBoard.eprj3 工程，返回工程根目录。"""
+    root = target / "DemoBoard.eprj3"
+    (root / "pcb").mkdir(parents=True, exist_ok=True)
+    (root / "sch").mkdir(parents=True, exist_ok=True)
+
+    # 工程索引
+    (root / "DemoBoard.eprj3").write_text(
+        json.dumps(
+            {
+                "type": "PROJECT",
+                "name": "DemoBoard",
+                "version": "1.0",
+                "generator": "DFM Guard demo",
+                "tag": TAG,
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+
+    lines = []
+    ticket = 1
+    # 文档头
+    lines.append(
+        json.dumps({"type": "DOCHEAD", "ticket": ticket}, ensure_ascii=False)
+        + "||"
+        + json.dumps({"docType": "PCB", "uuid": "demo-uuid-001", "client": "dfm-guard"}, ensure_ascii=False)
+        + "|"
+    )
+    ticket += 1
+    # 画布
+    lines.append(
+        _rec("CANVAS", "CANVAS", ticket, {"originX": 0, "originY": 0, "unit": "mm", "gridXSize": 10, "gridYSize": 10})
+    )
+    ticket += 1
+    # 层
+    for lid, ltype, lname in [
+        (0, "TOP", "Top Layer"),
+        (2, "BOTTOM", "Bottom Layer"),
+        (11, "OUTLINE", "Board Outline Layer"),
+    ]:
+        lines.append(_rec("LAYER", str(lid), ticket, {"layerType": ltype, "layerName": lname, "status": 3}))
+        ticket += 1
+
+    # 过孔：3 个，含 2 个缺陷 + 1 个正常
+    vias = [
+        # 环宽不足：盘 10，孔 8 -> 环宽 1 mil (< 6)
+        Via(id="via_bad_ring", center_x=100, center_y=100, hole_diameter=8, via_diameter=10, net_name="GND"),
+        # 钻孔过小：孔 4 mil (< 8)
+        Via(id="via_small_hole", center_x=300, center_y=100, hole_diameter=4, via_diameter=14, net_name="VCC"),
+        # 正常：盘 24，孔 12 -> 环宽 6 mil (= 阈值，不报错)
+        Via(id="via_ok", center_x=500, center_y=100, hole_diameter=12, via_diameter=24, net_name="SIG"),
+    ]
+    for v in vias:
+        payload = {
+            "netName": v.net_name,
+            "centerX": v.center_x,
+            "centerY": v.center_y,
+            "holeDiameter": v.hole_diameter,
+            "viaDiameter": v.via_diameter,
+            "viaType": 0,
+        }
+        lines.append(_rec("VIA", v.id, ticket, payload))
+        ticket += 1
+
+    # 焊盘：1 个异常（金属化但尺寸占位符）
+    lines.append(
+        _rec(
+            "PAD",
+            "pad_1",
+            ticket,
+            {
+                "netName": "GND",
+                "layerId": 0,
+                "num": "1",
+                "centerX": 200,
+                "centerY": 200,
+                "hole": ["ROUND", 0, 0],
+                "defaultPad": ["ROUND", 0],
+                "plated": 1,
+            },
+        )
+    )
+    ticket += 1
+
+    # 规则模板
+    lines.append(
+        json.dumps({"type": "RULE_TEMPLATE", "ticket": ticket}, ensure_ascii=False)
+        + "||"
+        + json.dumps({"name": "JLCPCB Capability"}, ensure_ascii=False)
+        + "|"
+    )
+
+    pcb = root / "pcb" / "DemoBoard.epcb2"
+    pcb.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return root

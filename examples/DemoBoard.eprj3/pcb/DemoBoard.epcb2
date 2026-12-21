@@ -1,0 +1,10 @@
+{"type": "DOCHEAD", "ticket": 1}||{"docType": "PCB", "uuid": "demo-uuid-001", "client": "dfm-guard"}|
+{"type": "CANVAS", "id": "CANVAS", "ticket": 2}||{"originX": 0, "originY": 0, "unit": "mm", "gridXSize": 10, "gridYSize": 10}|
+{"type": "LAYER", "id": "0", "ticket": 3}||{"layerType": "TOP", "layerName": "Top Layer", "status": 3}|
+{"type": "LAYER", "id": "2", "ticket": 4}||{"layerType": "BOTTOM", "layerName": "Bottom Layer", "status": 3}|
+{"type": "LAYER", "id": "11", "ticket": 5}||{"layerType": "OUTLINE", "layerName": "Board Outline Layer", "status": 3}|
+{"type": "VIA", "id": "via_bad_ring", "ticket": 6}||{"netName": "GND", "centerX": 100, "centerY": 100, "holeDiameter": 8, "viaDiameter": 10, "viaType": 0}|
+{"type": "VIA", "id": "via_small_hole", "ticket": 7}||{"netName": "VCC", "centerX": 300, "centerY": 100, "holeDiameter": 4, "viaDiameter": 14, "viaType": 0}|
+{"type": "VIA", "id": "via_ok", "ticket": 8}||{"netName": "SIG", "centerX": 500, "centerY": 100, "holeDiameter": 12, "viaDiameter": 24, "viaType": 0}|
+{"type": "PAD", "id": "pad_1", "ticket": 9}||{"netName": "GND", "layerId": 0, "num": "1", "centerX": 200, "centerY": 200, "hole": ["ROUND", 0, 0], "defaultPad": ["ROUND", 0], "plated": 1}|
+{"type": "RULE_TEMPLATE", "ticket": 10}||{"name": "JLCPCB Capability"}|

@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dfm-guard"
+version = "0.2.0"
+description = "嘉立创EDA .eprj3 工程可制造性(DFM)检查工具"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.scripts]
+dfm-guard = "dfm_guard.cli:main"

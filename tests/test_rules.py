@@ -1,0 +1,41 @@
+"""测试案例 2 & 3：规则命中与无误报。"""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from dfm_guard.demo import build_demo_project
+from dfm_guard.engine import check_board
+from dfm_guard.parser import parse_project
+from dfm_guard.rules.base import RuleConfig
+
+
+def _report(tmp_path):
+    root = build_demo_project(tmp_path)
+    board = parse_project(root)[0]
+    return check_board(board, RuleConfig())
+
+
+def test_case2_annular_ring_detected(tmp_path):
+    """案例2：环宽不足 + 钻孔过小必须被检出。"""
+    report = _report(tmp_path)
+    ids = {i.object_id for i in report.issues if i.severity == "ERROR"}
+    assert "via_bad_ring" in ids
+    assert "via_small_hole" in ids
+    assert not report.passed
+
+
+def test_case3_no_false_positive(tmp_path):
+    """案例3：正常过孔 via_ok 不得出现在任何问题里。"""
+    report = _report(tmp_path)
+    ids = {i.object_id for i in report.issues}
+    assert "via_ok" not in ids
+
+
+def test_config_threshold_changes_result(tmp_path):
+    """阈值调低后，环宽不足的过孔不再报错。"""
+    root = build_demo_project(tmp_path)
+    board = parse_project(root)[0]
+    relaxed = RuleConfig(min_via_annular_ring=0.5)
+    report = check_board(board, relaxed)
+    assert "via_bad_ring" not in {i.object_id for i in report.issues if i.severity == "ERROR"}

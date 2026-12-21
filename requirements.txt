@@ -1,0 +1,2 @@
+# DFM Guard 仅使用 Python 标准库，无第三方运行依赖。
+# 如需本地安装 pytest 以便运行测试：pip install pytest
