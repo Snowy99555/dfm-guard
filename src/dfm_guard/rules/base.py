@@ -29,6 +29,8 @@ class RuleConfig:
     min_pour_neck: float = 10.0            # 最小覆铜细度 neck（约 0.25mm）
     min_pour_to_outline: float = 10.0      # 覆铜到板框最小间距（约 0.25mm）
     min_island_area: float = 10000.0       # 覆铜孤岛判定面积（mil²，约 6.5mm²）
+    min_silk_width: float = 6.0            # 丝印最小线宽（约 0.15mm）
+    silk_pad_clearance: float = 0.0        # 丝印与焊盘的额外间距（mil，0=仅判重叠）
 
     @classmethod
     def load(cls, path: Path) -> "RuleConfig":

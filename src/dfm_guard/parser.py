@@ -15,7 +15,7 @@ import os
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
-from .models import Board, BoardOutline, DesignRule, Hole, Layer, Pad, Poured, Pour, Track, Via
+from .models import Board, BoardOutline, DesignRule, Hole, Layer, Pad, Poured, Pour, SilkText, Track, Via
 
 
 class ParseError(Exception):
@@ -96,6 +96,12 @@ def _is_outline_layer(layer_type: str, layer_name: str) -> bool:
     return False
 
 
+def _is_silk_layer(layer_type: str, layer_name: str) -> bool:
+    """判断是否为丝印层：layerType/layerName 含 SILK 或 丝印。"""
+    text = f"{layer_type} {layer_name}".upper()
+    return "SILK" in text or "丝印" in text
+
+
 def _poly_endpoints(path: Any) -> tuple[tuple[float, float], tuple[float, float]]:
     """从 POLY 的 path 数组提取首末坐标点。
 
@@ -130,8 +136,11 @@ def parse_pcb(path: Path, name: Optional[str] = None) -> Board:
         if str(header.get("type", "")).upper() == "LAYER":
             ltype = str(payload.get("layerType", ""))
             lname = str(payload.get("layerName", ""))
+            lid = int(_num(header.get("id"), -1))
             if _is_outline_layer(ltype, lname):
-                board.outline_layer_ids.add(int(_num(header.get("id"), -1)))
+                board.outline_layer_ids.add(lid)
+            if _is_silk_layer(ltype, lname):
+                board.silk_layer_ids.add(lid)
 
     # 第二遍：解析各记录
     for header, payload in records:
@@ -196,6 +205,18 @@ def parse_pcb(path: Path, name: Optional[str] = None) -> Board:
                         raw=payload,
                     )
                 )
+            elif layer_id in board.silk_layer_ids:
+                # 丝印层图元：归为丝印图形，不做导线线宽检查
+                board.silk_shapes.append(
+                    Track(
+                        id=str(header.get("id", "")),
+                        kind=typ,
+                        width=width,
+                        layer_id=layer_id,
+                        net_name=payload.get("netName"),
+                        raw=payload,
+                    )
+                )
             elif width > 0:  # POLY 折线也可能只是图形，线宽为 0 时跳过
                 board.tracks.append(
                     Track(
@@ -207,6 +228,25 @@ def parse_pcb(path: Path, name: Optional[str] = None) -> Board:
                         raw=payload,
                     )
                 )
+        elif typ == "STRING":
+            board.silk_texts.append(
+                SilkText(
+                    id=str(header.get("id", "")),
+                    text=str(payload.get("text", "")),
+                    position_x=_num(payload.get("positionX")),
+                    position_y=_num(payload.get("positionY")),
+                    layer_id=int(_num(payload.get("layerId"), -1))
+                    if payload.get("layerId") is not None
+                    else -1,
+                    font_size=_num(payload.get("fontSize")),
+                    stroke_width=_num(payload.get("strokeWidth")),
+                    width=_num(payload.get("width")),
+                    height=_num(payload.get("height")),
+                    angle=_num(payload.get("angle")),
+                    mirror=int(_num(payload.get("mirror"), 0)),
+                    raw=payload,
+                )
+            )
         elif typ == "POUR":
             board.pours.append(
                 Pour(

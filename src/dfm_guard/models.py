@@ -135,6 +135,24 @@ class Poured:
 
 
 @dataclass
+class SilkText:
+    """丝印文字记录 (type=STRING)。字段参照官方 text.md。"""
+
+    id: str
+    text: str
+    position_x: float
+    position_y: float
+    layer_id: int
+    font_size: float = 0.0
+    stroke_width: float = 0.0
+    width: float = 0.0   # 文字包围盒宽（官方：height 字段实为宽）
+    height: float = 0.0  # 文字包围盒高
+    angle: float = 0.0
+    mirror: int = 0
+    raw: Dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass
 class Layer:
     """层记录 (type=LAYER)。"""
 
@@ -168,6 +186,9 @@ class Board:
     outline_layer_ids: set[int] = field(default_factory=set)
     pours: List[Pour] = field(default_factory=list)
     poured: List[Poured] = field(default_factory=list)
+    silk_texts: List[SilkText] = field(default_factory=list)
+    silk_shapes: List[Track] = field(default_factory=list)
+    silk_layer_ids: set[int] = field(default_factory=set)
     layers: List[Layer] = field(default_factory=list)
     rules: List[DesignRule] = field(default_factory=list)
     raw_counts: Dict[str, int] = field(default_factory=dict)

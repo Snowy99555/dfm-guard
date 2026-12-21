@@ -6,7 +6,7 @@ from typing import List, Sequence
 
 from .models import Board, Issue, Report, SEVERITY_ERROR, SEVERITY_INFO, SEVERITY_WARN
 from .rules.base import Rule, RuleConfig
-from .rules import outline_rules, pad_rules, pour_rules, track_rules, via_rules
+from .rules import outline_rules, pad_rules, pour_rules, silk_rules, track_rules, via_rules
 
 
 def default_rules() -> List[Rule]:
@@ -16,6 +16,7 @@ def default_rules() -> List[Rule]:
     rules.extend(track_rules.ALL_RULES)
     rules.extend(outline_rules.ALL_RULES)
     rules.extend(pour_rules.ALL_RULES)
+    rules.extend(silk_rules.ALL_RULES)
     return rules
 
 
@@ -45,6 +46,8 @@ def check_board(
         "outline_layers": sorted(board.outline_layer_ids),
         "pours": len(board.pours),
         "poured": len(board.poured),
+        "silk_texts": len(board.silk_texts),
+        "silk_shapes": len(board.silk_shapes),
         "layers": len(board.layers),
         "rules_in_project": len(board.rules),
         "record_counts": board.raw_counts,

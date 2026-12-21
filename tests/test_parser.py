@@ -21,7 +21,10 @@ def test_parse_demo_project(tmp_path):
     assert 11 in board.outline_layer_ids
     assert len(board.pours) == 3
     assert len(board.poured) == 1
-    assert len(board.layers) == 3
+    assert len(board.silk_texts) == 2
+    assert len(board.silk_shapes) == 1
+    assert 3 in board.silk_layer_ids
+    assert len(board.layers) == 4
     assert board.raw_counts.get("VIA") == 3
     assert any(l.layer_type == "OUTLINE" for l in board.layers)
 

@@ -2,18 +2,22 @@
 {"type": "CANVAS", "id": "CANVAS", "ticket": 2}||{"originX": 0, "originY": 0, "unit": "mm", "gridXSize": 10, "gridYSize": 10}|
 {"type": "LAYER", "id": "0", "ticket": 3}||{"layerType": "TOP", "layerName": "Top Layer", "status": 3}|
 {"type": "LAYER", "id": "2", "ticket": 4}||{"layerType": "BOTTOM", "layerName": "Bottom Layer", "status": 3}|
-{"type": "LAYER", "id": "11", "ticket": 5}||{"layerType": "OUTLINE", "layerName": "Board Outline Layer", "status": 3}|
-{"type": "VIA", "id": "via_bad_ring", "ticket": 6}||{"netName": "GND", "centerX": 100, "centerY": 100, "holeDiameter": 8, "viaDiameter": 10, "viaType": 0}|
-{"type": "VIA", "id": "via_small_hole", "ticket": 7}||{"netName": "VCC", "centerX": 300, "centerY": 100, "holeDiameter": 4, "viaDiameter": 14, "viaType": 0}|
-{"type": "VIA", "id": "via_ok", "ticket": 8}||{"netName": "SIG", "centerX": 500, "centerY": 100, "holeDiameter": 12, "viaDiameter": 24, "viaType": 0}|
-{"type": "PAD", "id": "pad_1", "ticket": 9}||{"netName": "GND", "layerId": 0, "num": "1", "centerX": 200, "centerY": 200, "hole": ["ROUND", 0, 0], "defaultPad": ["ROUND", 0], "plated": 1}|
-{"type": "LINE", "id": "track_thin", "ticket": 10}||{"netName": "SIG", "layerId": 0, "startX": 100, "startY": 200, "endX": 300, "endY": 200, "width": 4}|
-{"type": "LINE", "id": "track_power", "ticket": 11}||{"netName": "GND", "layerId": 0, "startX": 100, "startY": 300, "endX": 500, "endY": 300, "width": 20}|
-{"type": "LINE", "id": "outline_top", "ticket": 12}||{"netName": "", "layerId": 11, "startX": 0, "startY": 0, "endX": 1000, "endY": 0, "width": 6}|
-{"type": "LINE", "id": "outline_right", "ticket": 13}||{"netName": "", "layerId": 11, "startX": 1000, "startY": 0, "endX": 1000, "endY": 500, "width": 6}|
-{"type": "LINE", "id": "outline_bottom", "ticket": 14}||{"netName": "", "layerId": 11, "startX": 1000, "startY": 500, "endX": 0, "endY": 500, "width": 6}|
-{"type": "POUR", "id": "pour_thin_neck", "ticket": 15}||{"netName": "GND", "layerId": 0, "name": "GND_Thin", "width": 6, "pourType": ["SOLID", 4], "keepIsland": 0, "path": [200, 350, "L", 800, 350, 800, 450, 200, 450]}|
-{"type": "POUR", "id": "pour_island", "ticket": 16}||{"netName": "VCC", "layerId": 0, "name": "VCC_Island", "width": 6, "pourType": ["SOLID", 12], "keepIsland": 1, "path": [300, 50, "L", 700, 50, 700, 150, 300, 150]}|
-{"type": "POURED", "id": "poured_small", "ticket": 17}||{"targetId": "pour_island", "strokeWidth": 0, "fill": 1, "path": [[500, 100, "L", 520, 100, 520, 120, 500, 120]]}|
-{"type": "POUR", "id": "pour_near_outline", "ticket": 18}||{"netName": "GND", "layerId": 2, "name": "GND_Edge", "width": 6, "pourType": ["SOLID", 12], "keepIsland": 0, "path": [995, 5, "L", 999, 5, 999, 9, 995, 9]}|
-{"type": "RULE_TEMPLATE", "ticket": 19}||{"name": "JLCPCB Capability"}|
+{"type": "LAYER", "id": "3", "ticket": 5}||{"layerType": "TOP_SILK", "layerName": "Top Silkscreen Layer", "status": 3}|
+{"type": "LAYER", "id": "11", "ticket": 6}||{"layerType": "OUTLINE", "layerName": "Board Outline Layer", "status": 3}|
+{"type": "VIA", "id": "via_bad_ring", "ticket": 7}||{"netName": "GND", "centerX": 100, "centerY": 100, "holeDiameter": 8, "viaDiameter": 10, "viaType": 0}|
+{"type": "VIA", "id": "via_small_hole", "ticket": 8}||{"netName": "VCC", "centerX": 300, "centerY": 100, "holeDiameter": 4, "viaDiameter": 14, "viaType": 0}|
+{"type": "VIA", "id": "via_ok", "ticket": 9}||{"netName": "SIG", "centerX": 500, "centerY": 100, "holeDiameter": 12, "viaDiameter": 24, "viaType": 0}|
+{"type": "PAD", "id": "pad_1", "ticket": 10}||{"netName": "GND", "layerId": 0, "num": "1", "centerX": 200, "centerY": 200, "hole": ["ROUND", 0, 0], "defaultPad": ["ROUND", 0], "plated": 1}|
+{"type": "LINE", "id": "track_thin", "ticket": 11}||{"netName": "SIG", "layerId": 0, "startX": 100, "startY": 200, "endX": 300, "endY": 200, "width": 4}|
+{"type": "LINE", "id": "track_power", "ticket": 12}||{"netName": "GND", "layerId": 0, "startX": 100, "startY": 300, "endX": 500, "endY": 300, "width": 20}|
+{"type": "LINE", "id": "outline_top", "ticket": 13}||{"netName": "", "layerId": 11, "startX": 0, "startY": 0, "endX": 1000, "endY": 0, "width": 6}|
+{"type": "LINE", "id": "outline_right", "ticket": 14}||{"netName": "", "layerId": 11, "startX": 1000, "startY": 0, "endX": 1000, "endY": 500, "width": 6}|
+{"type": "LINE", "id": "outline_bottom", "ticket": 15}||{"netName": "", "layerId": 11, "startX": 1000, "startY": 500, "endX": 0, "endY": 500, "width": 6}|
+{"type": "POUR", "id": "pour_thin_neck", "ticket": 16}||{"netName": "GND", "layerId": 0, "name": "GND_Thin", "width": 6, "pourType": ["SOLID", 4], "keepIsland": 0, "path": [200, 350, "L", 800, 350, 800, 450, 200, 450]}|
+{"type": "POUR", "id": "pour_island", "ticket": 17}||{"netName": "VCC", "layerId": 0, "name": "VCC_Island", "width": 6, "pourType": ["SOLID", 12], "keepIsland": 1, "path": [300, 50, "L", 700, 50, 700, 150, 300, 150]}|
+{"type": "POURED", "id": "poured_small", "ticket": 18}||{"targetId": "pour_island", "strokeWidth": 0, "fill": 1, "path": [[500, 100, "L", 520, 100, 520, 120, 500, 120]]}|
+{"type": "POUR", "id": "pour_near_outline", "ticket": 19}||{"netName": "GND", "layerId": 2, "name": "GND_Edge", "width": 6, "pourType": ["SOLID", 12], "keepIsland": 0, "path": [995, 5, "L", 999, 5, 999, 9, 995, 9]}|
+{"type": "STRING", "id": "silk_on_pad", "ticket": 20}||{"layerId": 3, "positionX": 200, "positionY": 200, "text": "R1", "fontFamily": "Arial", "fontSize": 40, "strokeWidth": 6, "angle": 0, "mirror": 0, "width": 48, "height": 40}|
+{"type": "STRING", "id": "silk_outside", "ticket": 21}||{"layerId": 3, "positionX": 1100, "positionY": 250, "text": "OUT", "fontFamily": "Arial", "fontSize": 50, "strokeWidth": 6, "angle": 0, "mirror": 0, "width": 90, "height": 50}|
+{"type": "LINE", "id": "silk_thin_line", "ticket": 22}||{"netName": "", "layerId": 3, "startX": 400, "startY": 450, "endX": 600, "endY": 450, "width": 3}|
+{"type": "RULE_TEMPLATE", "ticket": 23}||{"name": "JLCPCB Capability"}|

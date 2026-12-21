@@ -63,6 +63,7 @@ def build_demo_project(target: Path) -> Path:
     for lid, ltype, lname in [
         (0, "TOP", "Top Layer"),
         (2, "BOTTOM", "Bottom Layer"),
+        (3, "TOP_SILK", "Top Silkscreen Layer"),
         (11, "OUTLINE", "Board Outline Layer"),
     ]:
         lines.append(_rec("LAYER", str(lid), ticket, {"layerType": ltype, "layerName": lname, "status": 3}))
@@ -192,6 +193,43 @@ def build_demo_project(target: Path) -> Path:
             {"netName": "GND", "layerId": 2, "name": "GND_Edge", "width": 6,
              "pourType": ["SOLID", 12], "keepIsland": 0,
              "path": [995, 5, "L", 999, 5, 999, 9, 995, 9]},
+        )
+    )
+    ticket += 1
+
+    # 丝印：3 类缺陷各一个（均在丝印层 layerId=3）
+    # 1) 压焊盘：文字正好落在 pad_1 (200,200) 上
+    lines.append(
+        _rec(
+            "STRING",
+            "silk_on_pad",
+            ticket,
+            {"layerId": 3, "positionX": 200, "positionY": 200, "text": "R1",
+             "fontFamily": "Arial", "fontSize": 40, "strokeWidth": 6,
+             "angle": 0, "mirror": 0, "width": 48, "height": 40},
+        )
+    )
+    ticket += 1
+    # 2) 超出板框：文字在 x=1100，超出板框右边界 1000
+    lines.append(
+        _rec(
+            "STRING",
+            "silk_outside",
+            ticket,
+            {"layerId": 3, "positionX": 1100, "positionY": 250, "text": "OUT",
+             "fontFamily": "Arial", "fontSize": 50, "strokeWidth": 6,
+             "angle": 0, "mirror": 0, "width": 90, "height": 50},
+        )
+    )
+    ticket += 1
+    # 3) 丝印线宽过细：layerId=3，width=3 mil（< 6）
+    lines.append(
+        _rec(
+            "LINE",
+            "silk_thin_line",
+            ticket,
+            {"netName": "", "layerId": 3, "startX": 400, "startY": 450,
+             "endX": 600, "endY": 450, "width": 3},
         )
     )
     ticket += 1

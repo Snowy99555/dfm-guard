@@ -58,6 +58,20 @@ def test_pour_rules(tmp_path):
     assert "DFM-POUR-003" in rule_ids  # 覆铜距离板框 5 mil
 
 
+def test_silk_rules(tmp_path):
+    """丝印规则：压焊盘、超出板框、线宽过细三类均被检出。"""
+    report = _report(tmp_path)
+    rule_ids = {i.rule_id for i in report.issues}
+    assert "DFM-SILK-001" in rule_ids
+    assert "DFM-SILK-002" in rule_ids
+    assert "DFM-SILK-003" in rule_ids
+    # 对象核对
+    objs = {i.object_id for i in report.issues}
+    assert "silk_on_pad" in objs
+    assert "silk_outside" in objs
+    assert "silk_thin_line" in objs
+
+
 def test_geometry_helpers():
     """几何工具：面积与点到线段距离计算正确。"""
     from dfm_guard.geometry import point_segment_distance, polygon_area

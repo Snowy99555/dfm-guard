@@ -54,6 +54,9 @@ python -m dfm_guard check ./DemoBoard.eprj3 --format md --unit mm --output repor
 | DFM-POUR-001 | 覆铜细铜皮（neck 过细） | 10 |
 | DFM-POUR-002 | 覆铜孤岛（keepIsland / 小面积铜区） | 10000 mil² |
 | DFM-POUR-003 | 覆铜到板框间距不足 | 10 |
+| DFM-SILK-001 | 丝印压焊盘 | 焊盘半径 |
+| DFM-SILK-002 | 丝印超出板框 | — |
+| DFM-SILK-003 | 丝印线宽过细 | 6 |
 
 阈值全部可在 `rules.json` 中修改：
 
@@ -69,7 +72,9 @@ python -m dfm_guard check ./DemoBoard.eprj3 --format md --unit mm --output repor
   "max_outline_size": 40000.0,
   "min_pour_neck": 10.0,
   "min_pour_to_outline": 10.0,
-  "min_island_area": 10000.0
+  "min_island_area": 10000.0,
+  "min_silk_width": 6.0,
+  "silk_pad_clearance": 0.0
 }
 ```
 
@@ -117,7 +122,7 @@ python -m pytest tests/ -q
 # 7 passed
 ```
 
-测试覆盖：解析器字段映射、环宽/钻孔规则命中、正常过孔无误报、导线线宽、板框闭合、覆铜三类规则、几何计算、阈值可配置、CLI 端到端（12 个测试）。
+测试覆盖：解析器字段映射、环宽/钻孔规则命中、正常过孔无误报、导线线宽、板框闭合、覆铜三类、丝印三类、几何计算、阈值可配置、CLI 端到端（13 个测试）。
 
 ---
 
@@ -125,9 +130,10 @@ python -m pytest tests/ -q
 
 - 仅支持官方**文件夹化工程格式 `.eprj3`**；旧版单文件 `.eprj`/`.eprj2`（SQLite）不支持。
 - `.epcb2` 中 `hole` / `defaultPad` 为"参考孔/参考焊盘"占位符时无法取得数值，相关规则会跳过并在报告中提示人工核对，避免误报。
-- 当前覆盖过孔、焊盘、导线、板框、覆铜五类规则；丝印规则列为后续迭代。
+- 当前覆盖过孔、焊盘、导线、板框、覆铜、丝印六类规则，共 16 条检查项。
 - 板框层通过 LAYER 记录的 `layerType`/`layerName` 关键字（OUTLINE / BOARD / 板框 / 边框 / 外形）识别，兼容各版本差异；板框段不参与导线线宽检查。
 - 覆铜检查基于 POUR / POURED 记录，用轻量几何工具（`geometry.py`）做多边形面积与点到线段距离计算；孤岛同时检查 `keepIsland` 开关与覆铜结果中的小面积铜区。
+- 丝印检查基于 STRING 文字记录（包围盒 + 焊盘中心判定压盘）与丝印层图元，丝印层按 `layerType`/`layerName` 含 SILK/丝印 识别。
 
 ---
 
