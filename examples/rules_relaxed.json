@@ -1,0 +1,15 @@
+{
+  "min_via_annular_ring": 6.0,
+  "min_via_hole": 8.0,
+  "min_pad_annular_ring": 6.0,
+  "min_hole_to_hole": 8.0,
+  "max_via_diameter": 40.0,
+  "min_track_width": 3.0,
+  "min_outline_size": 100.0,
+  "max_outline_size": 40000.0,
+  "min_pour_neck": 3.0,
+  "min_pour_to_outline": 0.0,
+  "min_island_area": 10000.0,
+  "min_silk_width": 2.0,
+  "silk_pad_clearance": 0.0
+}
