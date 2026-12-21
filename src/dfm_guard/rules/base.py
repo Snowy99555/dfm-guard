@@ -23,6 +23,7 @@ class RuleConfig:
     min_pad_annular_ring: float = 6.0      # 最小焊盘环宽
     min_hole_to_hole: float = 8.0          # 最小孔间距（同网络可放宽）
     max_via_diameter: float = 40.0         # 过孔最大直径（提示）
+    min_track_width: float = 6.0           # 信号线最小线宽（约 0.15mm）
 
     @classmethod
     def load(cls, path: Path) -> "RuleConfig":

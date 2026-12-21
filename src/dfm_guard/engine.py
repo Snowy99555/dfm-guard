@@ -6,13 +6,14 @@ from typing import List, Sequence
 
 from .models import Board, Issue, Report, SEVERITY_ERROR, SEVERITY_INFO, SEVERITY_WARN
 from .rules.base import Rule, RuleConfig
-from .rules import pad_rules, via_rules
+from .rules import pad_rules, track_rules, via_rules
 
 
 def default_rules() -> List[Rule]:
     rules: List[Rule] = []
     rules.extend(via_rules.ALL_RULES)
     rules.extend(pad_rules.ALL_RULES)
+    rules.extend(track_rules.ALL_RULES)
     return rules
 
 
@@ -37,6 +38,7 @@ def check_board(
     report.stats = {
         "vias": len(board.vias),
         "pads": len(board.pads),
+        "tracks": len(board.tracks),
         "layers": len(board.layers),
         "rules_in_project": len(board.rules),
         "record_counts": board.raw_counts,

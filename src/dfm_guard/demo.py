@@ -109,6 +109,26 @@ def build_demo_project(target: Path) -> Path:
     )
     ticket += 1
 
+    # 导线：1 条过细信号线（应报 WARN）+ 1 条正常电源线（应忽略）
+    lines.append(
+        _rec(
+            "LINE",
+            "track_thin",
+            ticket,
+            {"netName": "SIG", "layerId": 0, "startX": 100, "startY": 200, "endX": 300, "endY": 200, "width": 4},
+        )
+    )
+    ticket += 1
+    lines.append(
+        _rec(
+            "LINE",
+            "track_power",
+            ticket,
+            {"netName": "GND", "layerId": 0, "startX": 100, "startY": 300, "endX": 500, "endY": 300, "width": 20},
+        )
+    )
+    ticket += 1
+
     # 规则模板
     lines.append(
         json.dumps({"type": "RULE_TEMPLATE", "ticket": ticket}, ensure_ascii=False)

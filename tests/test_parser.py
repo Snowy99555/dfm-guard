@@ -16,6 +16,7 @@ def test_parse_demo_project(tmp_path):
     assert board.name == "DemoBoard"
     assert len(board.vias) == 3
     assert len(board.pads) == 1
+    assert len(board.tracks) == 2
     assert len(board.layers) == 3
     assert board.raw_counts.get("VIA") == 3
     assert any(l.layer_type == "OUTLINE" for l in board.layers)

@@ -15,7 +15,7 @@ import os
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
-from .models import Board, DesignRule, Hole, Layer, Pad, Via
+from .models import Board, DesignRule, Hole, Layer, Pad, Track, Via
 
 
 class ParseError(Exception):
@@ -128,6 +128,21 @@ def parse_pcb(path: Path, name: Optional[str] = None) -> Board:
                     raw=payload,
                 )
             )
+        elif typ in ("LINE", "ARC", "CARC", "POLY"):
+            width = _num(payload.get("width"))
+            if width > 0:  # POLY 折线也可能只是图形，线宽为 0 时跳过
+                board.tracks.append(
+                    Track(
+                        id=str(header.get("id", "")),
+                        kind=typ,
+                        width=width,
+                        layer_id=int(_num(payload.get("layerId"), -1))
+                        if payload.get("layerId") is not None
+                        else None,
+                        net_name=payload.get("netName"),
+                        raw=payload,
+                    )
+                )
         elif typ == "LAYER":
             board.layers.append(
                 Layer(

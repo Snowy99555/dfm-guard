@@ -32,6 +32,14 @@ def test_case3_no_false_positive(tmp_path):
     assert "via_ok" not in ids
 
 
+def test_track_width_rule(tmp_path):
+    """导线规则：细信号线报 WARN，电源线（GND）被排除。"""
+    report = _report(tmp_path)
+    warns = {i.object_id for i in report.issues if i.severity == "WARN"}
+    assert "track_thin" in warns
+    assert "track_power" not in {i.object_id for i in report.issues}
+
+
 def test_config_threshold_changes_result(tmp_path):
     """阈值调低后，环宽不足的过孔不再报错。"""
     root = build_demo_project(tmp_path)

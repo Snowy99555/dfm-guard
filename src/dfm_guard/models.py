@@ -60,6 +60,18 @@ class Pad:
 
 
 @dataclass
+class Track:
+    """导线记录 (LINE / ARC / POLY)。字段参照官方 shape.md。"""
+
+    id: str
+    kind: str  # LINE / ARC / POLY
+    width: float
+    layer_id: Optional[int]
+    net_name: Optional[str] = None
+    raw: Dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass
 class Layer:
     """层记录 (type=LAYER)。"""
 
@@ -88,6 +100,7 @@ class Board:
     unit: str = "mil"
     vias: List[Via] = field(default_factory=list)
     pads: List[Pad] = field(default_factory=list)
+    tracks: List[Track] = field(default_factory=list)
     layers: List[Layer] = field(default_factory=list)
     rules: List[DesignRule] = field(default_factory=list)
     raw_counts: Dict[str, int] = field(default_factory=dict)

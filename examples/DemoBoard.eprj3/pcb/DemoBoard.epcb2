@@ -7,4 +7,6 @@
 {"type": "VIA", "id": "via_small_hole", "ticket": 7}||{"netName": "VCC", "centerX": 300, "centerY": 100, "holeDiameter": 4, "viaDiameter": 14, "viaType": 0}|
 {"type": "VIA", "id": "via_ok", "ticket": 8}||{"netName": "SIG", "centerX": 500, "centerY": 100, "holeDiameter": 12, "viaDiameter": 24, "viaType": 0}|
 {"type": "PAD", "id": "pad_1", "ticket": 9}||{"netName": "GND", "layerId": 0, "num": "1", "centerX": 200, "centerY": 200, "hole": ["ROUND", 0, 0], "defaultPad": ["ROUND", 0], "plated": 1}|
-{"type": "RULE_TEMPLATE", "ticket": 10}||{"name": "JLCPCB Capability"}|
+{"type": "LINE", "id": "track_thin", "ticket": 10}||{"netName": "SIG", "layerId": 0, "startX": 100, "startY": 200, "endX": 300, "endY": 200, "width": 4}|
+{"type": "LINE", "id": "track_power", "ticket": 11}||{"netName": "GND", "layerId": 0, "startX": 100, "startY": 300, "endX": 500, "endY": 300, "width": 20}|
+{"type": "RULE_TEMPLATE", "ticket": 12}||{"name": "JLCPCB Capability"}|

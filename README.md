@@ -47,6 +47,7 @@ python -m dfm_guard check ./DemoBoard.eprj3 --format md --unit mm --output repor
 | DFM-VIA-004 | 过孔直径偏大 | 40 |
 | DFM-PAD-001 | 焊盘环宽不足 | 6 |
 | DFM-PAD-002 | 焊盘钻孔数据异常 | — |
+| DFM-TRACK-001 | 信号线线宽不足 | 6 |
 
 阈值全部可在 `rules.json` 中修改：
 
@@ -56,7 +57,8 @@ python -m dfm_guard check ./DemoBoard.eprj3 --format md --unit mm --output repor
   "min_via_hole": 8.0,
   "min_pad_annular_ring": 6.0,
   "min_hole_to_hole": 8.0,
-  "max_via_diameter": 40.0
+  "max_via_diameter": 40.0,
+  "min_track_width": 6.0
 }
 ```
 
